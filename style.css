@@ -1,0 +1,268 @@
+/* ==========================================================================
+   1. DESIGN SYSTEM & VARIÁVEIS (:ROOT)
+   ========================================================================== */
+:root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f4f6f9;
+    --text-primary: #1a1a1a;
+    --text-secondary: #575757;
+    --color-primary: #0056b3;
+    --color-primary-hover: #004085;
+    --color-accent: #e6f0fa;
+    --radius: 8px;
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --font-base: 1rem;
+}
+
+/* Modo de Alto Contraste */
+body.high-contrast {
+    --bg-primary: #000000;
+    --bg-secondary: #121212;
+    --text-primary: #ffffff;
+    --text-secondary: #dddddd;
+    --color-primary: #ffff00;
+    --color-primary-hover: #ffff33;
+    --color-accent: #1a1a1a;
+}
+
+/* ==========================================================================
+   2. RESETS E CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: var(--font-base);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: var(--transition-smooth);
+}
+
+/* Foco visível e acessível para navegação por teclado */
+*:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   3. BARRA DE ACESSIBILIDADE
+   ========================================================================== */
+.accessibility-bar {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.5rem 5%;
+    gap: 1rem;
+}
+
+.accessibility-bar button {
+    background: transparent;
+    border: 1px solid var(--bg-primary);
+    color: inherit;
+    padding: 0.25rem 0.75rem;
+    cursor: pointer;
+    border-radius: var(--radius);
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   4. LAYOUT / CABEÇALHO & HERO (MOBILE-FIRST)
+   ========================================================================== */
+.header-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: var(--bg-secondary);
+    gap: 1rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.hero-section {
+    padding: 4rem 5%;
+    text-align: center;
+    background: linear-gradient(135deg, var(--bg-secondary), var(--color-accent));
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: var(--radius);
+    font-weight: bold;
+    margin-top: 1.5rem;
+    transition: var(--transition-smooth);
+}
+
+body.high-contrast .btn-primary {
+    color: #000;
+}
+
+/* ==========================================================================
+   5. GRIDS E COMPONENTES DINÂMICOS
+   ========================================================================== */
+.section-title {
+    text-align: center;
+    margin: 3rem 0 1.5rem;
+}
+
+/* Grid Responsivo dos Recursos */
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile-First */
+    gap: 2rem;
+    padding: 0 5% 3rem;
+}
+
+.card {
+    background-color: var(--bg-secondary);
+    padding: 2rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-accent);
+}
+
+/* Carrossel */
+.carousel-container {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 1rem;
+}
+
+.carousel-slider {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-item {
+    min-width: 100%;
+    box-sizing: border-box;
+    padding: 2rem;
+    background-color: var(--color-accent);
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.carousel-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+.carousel-controls button {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    border-radius: var(--radius);
+}
+
+body.high-contrast .carousel-controls button {
+    color: #000;
+}
+
+/* Acordeão (Expandables) */
+.accordion-container {
+    max-width: 700px;
+    margin: 0 auto 4rem;
+    padding: 0 5%;
+}
+
+.accordion-trigger {
+    width: 100%;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--color-accent);
+    padding: 1rem;
+    text-align: left;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    border-radius: var(--radius);
+    margin-top: 0.5rem;
+}
+
+.accordion-content {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--color-accent);
+    border-top: none;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.accordion-content[aria-hidden="false"] {
+    padding: 1rem;
+    max-height: 200px; /* Ajuste flexível baseado no conteúdo */
+}
+
+/* ==========================================================================
+   6. ANIMAÇÕES (SCROLL REVEAL) & RODAPÉ
+   ========================================================================== */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.main-footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--bg-secondary);
+    margin-top: auto;
+}
+
+/* ==========================================================================
+   7. MEDIA QUERIES (DESKTOP)
+   ========================================================================== */
+@media (min-width: 768px) {
+    .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    /* Modifique aqui o número de colunas do grid principal */
+    .grid-container {
+        grid-template-columns: repeat(3, 1fr); 
+    }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inclusão Digital - Tecnologia para Todos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="accessibility-bar" role="toolbar" aria-label="Ferramentas de Acessibilidade">
+        <button id="btn-contrast" aria-pressed="false">🌓 Alto Contraste</button>
+        <button id="btn-font-increase" aria-label="Aumentar tamanho do texto">A+</button>
+        <button id="btn-font-decrease" aria-label="Diminuir tamanho do texto">A-</button>
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo" aria-label="Inclusão Digital Home">AcessaTech</a>
+            <nav aria-label="Navegação Principal">
+                <ul class="nav-links">
+                    <li><a href="#recursos">Recursos</a></li>
+                    <li><a href="#depoimentos">Depoimentos</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" aria-labelledby="hero-title">
+            <div class="hero-content scroll-reveal">
+                <h1 id="hero-title">Tecnologia para transformar e incluir</h1>
+                <p>Criamos soluções digitais focadas em acessibilidade, garantindo que a web seja um espaço democrático para todas as pessoas.</p>
+                <a href="#recursos" class="btn-primary">Conhecer Soluções</a>
+            </div>
+        </section>
+
+        <section id="recursos" class="resources-section scroll-reveal" aria-labelledby="resources-title">
+            <h2 id="resources-title" class="section-title">Nossos Recursos</h2>
+            <div id="resources-grid" class="grid-container">
+                </div>
+        </section>
+
+        <section id="depoimentos" class="carousel-section scroll-reveal" aria-labelledby="carousel-title">
+            <h2 id="carousel-title" class="section-title">O que dizem sobre nós</h2>
+            
+            <div class="carousel-container">
+                <div class="carousel-slider" role="region" aria-live="polite" id="carousel-images">
+                    </div>
+                
+                <div class="carousel-controls">
+                    <button id="prev-slide" aria-controls="carousel-images" aria-label="Depoimento anterior">❮</button>
+                    <button id="next-slide" aria-controls="carousel-images" aria-label="Próximo depoimento">❯</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="faq-section scroll-reveal" aria-labelledby="faq-title">
+            <h2 id="faq-title" class="section-title">Perguntas Frequentes</h2>
+            <div class="accordion-container" id="faq-accordion">
+                </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 AcessaTech. Desenvolvido com foco em UX e Acessibilidade Web (WCAG).</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
